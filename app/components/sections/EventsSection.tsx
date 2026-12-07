@@ -8,7 +8,7 @@ import { type Event } from "@/types";
 
 const EVENT_TYPE_COLORS: Record<string, string> = {
   Workshop:        "bg-accent-purple/10 text-accent-purple border-accent-purple/20",
-  talk:            "bg-sky-500/10 text-sky-400 border-sky-500/20",
+  Talk:            "bg-sky-500/10 text-sky-400 border-sky-500/20",
   lab:             "bg-violet-500/10 text-violet-400 border-violet-500/20",
   networking:      "bg-green-500/10 text-green-400 border-green-500/20",
   hackathon:       "bg-pink-500/10 text-pink-400 border-pink-500/20",
@@ -121,9 +121,32 @@ function EventCard({ event }: { event: Event }) {
   );
 }
 
+// ─── Group past events by year (newest year first) ───────────────
+function groupByYear(list: Event[]) {
+  const groups: Record<string, Event[]> = {};
+
+  list.forEach((event) => {
+    const year = event.yearGroup ?? event.date.slice(0, 4);
+    if (!groups[year]) groups[year] = [];
+    groups[year].push(event);
+  });
+
+  return Object.entries(groups)
+    .sort(([a], [b]) => Number(b) - Number(a)) // 2026, then 2025
+    .map(([year, items]) => ({
+      year,
+      items: items.sort(
+        (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+      ), // newest first inside each year
+    }));
+}
+
 export default function EventsSection() {
-  const upcoming = events.filter((e) => e.status === "upcoming");
-  const past = events.filter((e) => e.status === "past");
+  const upcoming = events
+    .filter((e) => e.status === "upcoming")
+    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+
+  const pastByYear = groupByYear(events.filter((e) => e.status === "past"));
 
   return (
     <section id="events" className="py-24 relative bg-brand-surface/30">
@@ -141,11 +164,9 @@ export default function EventsSection() {
           <span className="text-xs font-semibold text-aws-orange uppercase tracking-widest mb-4 block">
             Events
           </span>
-
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
             Learn by <span className="gradient-text">doing.</span>
           </h2>
-
           <p className="text-text-secondary max-w-2xl mx-auto text-base leading-relaxed">
             We run approximately 4 major events every year — workshops,
             tech talks, hands-on labs, and networking sessions. All free
@@ -153,14 +174,13 @@ export default function EventsSection() {
           </p>
         </motion.div>
 
-        {/* Upcoming events */}
+        {/* Upcoming */}
         {upcoming.length > 0 && (
-          <div className="mb-16">
+          <div className="mb-20">
             <h3 className="text-lg font-semibold text-text-primary mb-6 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-aws-orange animate-pulse" />
               Upcoming Events
             </h3>
-
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {upcoming.map((event) => (
                 <EventCard key={event.id} event={event} />
@@ -169,21 +189,37 @@ export default function EventsSection() {
           </div>
         )}
 
-        {/* Past events */}
-        {past.length > 0 && (
+        {/* Past, grouped by year */}
+        {pastByYear.length > 0 && (
           <div>
-            <h3 className="text-lg font-semibold text-text-primary mb-6 flex items-center gap-2">
+            <h3 className="text-lg font-semibold text-text-primary mb-8 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-text-muted" />
               Past Events
             </h3>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {past.map((event) => (
-                <EventCard key={event.id} event={event} />
+            <div className="space-y-12">
+              {pastByYear.map(({ year, items }) => (
+                <div key={year}>
+                  {/* Year heading */}
+                  <div className="flex items-center gap-4 mb-6">
+                    <span className="text-2xl font-bold text-text-primary">
+                      {year}
+                    </span>
+                    <div className="h-px flex-1 bg-brand-border" />
+                    <span className="text-xs text-text-muted">
+                      {items.length} {items.length === 1 ? "event" : "events"}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {items.map((event) => (
+                      <EventCard key={event.id} event={event} />
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
           </div>
-          
         )}
       </div>
     </section>

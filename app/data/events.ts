@@ -1,46 +1,85 @@
 import type { Event } from "@/types";
 
 export const events: Event[] = [
+  // ─── UPCOMING (edit this one whenever details change) ───────────
   {
-    id: "aws-cloud-day-q3-2025",
-    slug: "aws-cloud-day-q3-2025",
-    title: "AWS SBG 2026",
-    date: "2026-06",
-    
-    location: "School of Computer Sciences, USM",
-    type: "Kickstart",
+    id: "build-beyond-session-3-2026",
+    slug: "build-beyond-session-3-2026",
+    title: "BUILD BEYOND: Session 3",
+    date: "2026-12-12",
+    time: "9:00 AM – 5:00 PM",
+    location: "Webex (Online)",
+    type: "Workshop",
     status: "upcoming",
-    description:"Ready to kickstart your AWS journey but not sure where to begin? Say less — we've got you!",
-    tags: ["AWS"],
-    registrationUrl: "https://forms.gle/placeholder",
-    speakers: [
-      {
-        name: "Ahmad Razif",
-        role: "AWS Certified Solutions Architect",
-        company: "AWS SBG USM",
-        bio: "3x AWS certified, passionate about making cloud accessible for students.",
-        linkedin: "https://linkedin.com",
-      },
-    ],
+    description:
+      "The final online training session of the AWS SBG USM × Exabytes programme, leading into the on-site hackathon on 19 December 2026.",
+    tags: ["Exabytes", "Training", "Hackathon"],
+    registrationUrl:
+      "https://www.meetup.com/aws-sbg-at-universiti-sains-malaysia-gelugor-campus/",
+  },
+
+  // ─── PAST 2026 ──────────────────────────────────────────────────
+  {
+    id: "build-beyond-session-2-2026",
+    slug: "build-beyond-session-2-2026",
+    title: "BUILD BEYOND: Session 2 — AWS Academy Cloud Architecting",
+    date: "2026-11-28",
+    time: "9:00 AM – 5:00 PM",
+    location: "Webex (Online)",
+    type: "Workshop",
+    status: "past",
+    description:
+      "Session 2 of the Exabytes training programme. Covered networking, monitoring and high availability, Amazon RDS and DynamoDB, encryption, CloudFront, and CloudFormation.",
+    attendeeCount: 55,
+    tags: ["Exabytes", "RDS", "CloudFormation"],
   },
   {
-    id: "tech-talk-gen-ai-2025",
-    slug: "tech-talk-gen-ai-2025",
-    title: "Agentic AI Vibe Coding with Kiro Session" ,
+    id: "cloud-training-to-career-2026",
+    slug: "cloud-training-to-career-2026",
+    title: "From Cloud Training to Your First Cloud Career with Exabytes",
+    date: "2026-11-21",
+    location: "Webex (Online)",
+    type: "Workshop",
+    status: "past",
+    description:
+      "Kickoff of the AWS SBG USM × Exabytes programme: three online talks led by Exabytes engineers, plus an on-site hackathon, all free for students.",
+    attendeeCount: 131,
+    tags: ["Exabytes", "AWS Fundamentals", "Careers"],
+  },
+ 
+  {
+    id: "kickstart-2026",
+    slug: "kickstart-2026",
+    title: "AWS SBG KickStart 2026",
+    date: "2026-09-27",
+    location: "School of Computer Sciences, USM",
+    type: "Kickstart",
+    status: "past",
+    description:
+      "Ready to kickstart your AWS journey but not sure where to begin? Say less, we've got you!",
+    attendeeCount: 275,
+    tags: ["AWS"],
+  },
+
+  // ─── PAST 2025 ──────────────────────────────────────────────────
+   {
+    id: "agentic-ai-vibe-coding-2026",
+    slug: "agentic-ai-vibe-coding-2026",
+    title: "Agentic AI Vibe Coding with Kiro Session",
     date: "2026-04-04",
+    yearGroup: "2025",   // ← add this line
     time: "10:30 AM – 12:30 PM",
     location: "Webex, USM",
     type: "Talk",
     status: "past",
     description:
-      "Curious about AI that can code, plan, and build? Join 𝐀𝐠𝐞𝐧𝐭𝐢𝐜 𝐀𝐈 𝐕𝐢𝐛𝐞 𝐂𝐨𝐝𝐢𝐧𝐠 𝐰𝐢𝐭𝐡 𝐊𝐢𝐫𝐨 and explore the power of agentic development.",
+      "Curious about AI that can code, plan, and build? We explored the power of agentic development with Kiro.",
     attendeeCount: 122,
     tags: ["GenAI", "Kiro Agent", "Builders"],
   },
-
-    {
-    id: "AWS-Essentials-2025",
-    slug: "AWS-Essentials-2025",
+  {
+    id: "aws-essentials-student-projects-2025",
+    slug: "aws-essentials-student-projects-2025",
     title: "AWS Essentials for Student Projects: From Zero to Deployed",
     date: "2025-12-29",
     time: "5:30 PM – 7:30 PM",
@@ -48,14 +87,13 @@ export const events: Event[] = [
     type: "Workshop",
     status: "past",
     description:
-      "Ready to turn your idea into a real, deployed application? Join us for a hands-on AWS session where you’ll learn to build and deploy with AWS (EC2, S3, Lambda, IoT Core) with guided hands-on training and free sandbox accounts.",
+      "A hands-on AWS session building and deploying with EC2, S3, Lambda and IoT Core, with guided training and free sandbox accounts.",
     attendeeCount: 77,
-    tags: ["Hands-on", "Lambda ", "EC2 ", "Deploy "],
+    tags: ["Hands-on", "Lambda", "EC2", "Deploy"],
   },
-
-{
-    id: "Fireside-Chat-2025",
-    slug: "Fireside-Chat-2025",
+  {
+    id: "fireside-chat-aws-community-hero-2025",
+    slug: "fireside-chat-aws-community-hero-2025",
     title: "Fireside Chat with AWS Community Hero & Builders",
     date: "2025-11-08",
     time: "6:00 AM – 7:45 AM",
@@ -63,23 +101,22 @@ export const events: Event[] = [
     type: "Builder Session",
     status: "past",
     description:
-      "Join us for an exciting Fireside Chat session featuring AWS Community Hero and Builders, where you’ll gain valuable insights on building with AWS services.",
+      "A fireside chat with an AWS Community Hero and Builders, sharing practical insights on building with AWS services.",
     attendeeCount: 73,
-    tags: ["Serverless ", "Portfolio ", "Community"],
+    tags: ["Serverless", "Portfolio", "Community"],
   },
-
   {
-    id: "AWS-Cloud-Club-2025",
-    slug: "AWS-Cloud-Club-2025",
+    id: "aws-cloud-club-introductory-2025",
+    slug: "aws-cloud-club-introductory-2025",
     title: "AWS Cloud Club USM Introductory Event",
     date: "2025-03-08",
-    time: "04:00 PM – 5:30 PM",
+    time: "4:00 PM – 5:30 PM",
     location: "Webex, USM",
     type: "Kickstart",
     status: "past",
     description:
-      "Ready to kickstart your cloud journey but not sure where to begin? Say less — we've got you! 🙌 Join us for a beginner-friendly session packed with insights, inspiration, and expert advice — perfect for curious minds looking to dive into cloud computing.",
+      "A beginner-friendly session packed with insights and expert advice for anyone curious about cloud computing.",
     attendeeCount: 59,
-    tags: ["Cloud ", "Beginner ", "AWS"],
+    tags: ["Cloud", "Beginner", "AWS"],
   },
 ];

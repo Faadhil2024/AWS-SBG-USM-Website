@@ -15,6 +15,7 @@ export interface Event {
   registrationUrl?: string;
   tags?: string[];
   attendeeCount?: number;
+  yearGroup?: string; //overrides which year heading the event appears under
 }
 
 export type EventType =

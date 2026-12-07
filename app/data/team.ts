@@ -1,7 +1,7 @@
 import type { TeamMember } from "@/types";
 
-export const teamMembers: TeamMember[] = [
-  // ─── Captains ───────────────────────────────
+export const teamMembers2025: TeamMember[] = [
+    // ─── Captains ───────────────────────────────
   {
     id: "captain-1",
     name: "Loo Chi Hao",
@@ -82,3 +82,74 @@ export const teamMembers: TeamMember[] = [
     github: "https://github.com",
   },
 ];
+
+// ─── 2026 TEAM ──────────────────────────────────────────────────
+// Layout: 1 Captain, 2 Events, 3 Creative
+// Photos: add `photo: "/images/Name.png"` once you have the file.
+// Until then the card shows the member's initials.
+export const team2026 = {
+  captains: [
+    {
+      id: "captain-2026",
+      name: "Faadhil Mohiadeen",
+      role: "Captain",
+      batch: "2026",
+      school: "School of Computer Sciences",
+      photo: "/images/Faadhil.jpeg",
+      linkedin: "https://linkedin.com",
+      github: "https://github.com/Faadhil2024",
+      isLead: true,
+    },
+  ] as TeamMember[],
+
+  events: [
+    {
+      id: "events-lead-2026",
+      name: "Nur Sabrina binti Sabri",
+      role: "Events Lead",
+      batch: "2026",
+      school: "School of Computer Sciences",
+      photo: "/images/SABRINA_PROFaws.jpg",
+      linkedin: "https://www.linkedin.com/in/nur-sabrina-sabri-1166612a2/",
+    },
+    {
+      id: "events-colead-2026",
+      name: "Muhammad Hafizuddin",
+      role: "Events Co-Lead",
+      batch: "2026",
+      school: "School of Computer Sciences",
+      photo: "/images/Hafizaws.jpg",
+      linkedin: "https://linkedin.com",
+    },
+  ] as TeamMember[],
+
+  creative: [
+    {
+      id: "creative-lead-2026",
+      name: "Loh Yi Han",
+      role: "Creative Lead",
+      batch: "2026",
+      school: "School of Computer Sciences",
+      photo: "/images/LOH_YI_HAN_AWS.jpg",
+      linkedin: "https://www.linkedin.com/in/loh-y-115027297/",
+    },
+    {
+      id: "creative-colead-1-2026",
+      name: "Majd Turkmani",
+      role: "Creative Co-Lead",
+      batch: "2026",
+      school: "School of Computer Sciences",
+      photo: "/images/Majd_TorkmaniAWS.png",
+      linkedin: "https://www.linkedin.com/in/majd-torkmani-65770933a/",
+    },
+    {
+      id: "creative-colead-2-2026",
+      name: "Wun Lim Zhe",
+      role: "Creative Co-Lead",
+      batch: "2026",
+      school: "School of Computer Sciences",
+      photo: "/images/lim-zhe.jpg",
+      linkedin: "https://www.linkedin.com/in/wunlimzhe/",
+    },
+  ] as TeamMember[],
+};
