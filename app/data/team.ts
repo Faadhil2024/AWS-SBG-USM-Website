@@ -96,7 +96,7 @@ export const team2026 = {
       batch: "2026",
       school: "School of Computer Sciences",
       photo: "/images/Faadhil.jpeg",
-      linkedin: "https://linkedin.com",
+      linkedin: "https://www.linkedin.com/in/faadhil-mohiadeen-a57076373/",
       github: "https://github.com/Faadhil2024",
       isLead: true,
     },

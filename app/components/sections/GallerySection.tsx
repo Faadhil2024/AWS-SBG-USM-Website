@@ -11,10 +11,10 @@ import { X, ZoomIn } from "lucide-react";
 const photos = [
   {
     id: "1",
-    src: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80",
-    alt: "AWS Cloud Day 2024",
-    event: "AWS Cloud Day",
-    year: 2024,
+    src: "images/AWS web pic.jpg",
+    alt: "AWS Booth Day 2026",
+    event: "CS Besamamu AWS Booth Day",
+    year: 2026,
   },
   {
     id: "2",
