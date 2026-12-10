@@ -109,7 +109,7 @@ export const team2026 = {
       role: "Events Lead",
       batch: "2026",
       school: "School of Computer Sciences",
-      photo: "/images/SABRINA_PROFaws.jpg",
+      photo: "/images/sabrina.jpg",
       linkedin: "https://www.linkedin.com/in/nur-sabrina-sabri-1166612a2/",
     },
     {
